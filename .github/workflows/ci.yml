@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  engine-tests:
+    name: Engine core (Bun) — tests + strict types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.2.14"
+      # The engine core is zero-dependency, so tests run with no install.
+      - name: Unit tests
+        run: bun test
+      # Strict type-check of the renderer-agnostic core (no node/three needed).
+      - name: Type-check core
+        run: bunx tsc -p tsconfig.core.json
+
+  app-build:
+    name: App build (Next.js) — typecheck + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Type-check (full)
+        run: npm run typecheck
+      - name: Build
+        run: npm run build

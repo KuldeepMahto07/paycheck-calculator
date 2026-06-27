@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "noEmit": true,
+    "ignoreDeprecations": "6.0"
+  },
+  "include": ["src/engine/**/*.ts"],
+  "exclude": ["**/__tests__/**", "**/__bench__/**", "**/*.three.ts"]
+}
